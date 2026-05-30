@@ -1,4 +1,4 @@
-# BKOS-Bridge — Benodigde Hardware
+# BKOS-WiFi-Brug — Benodigde Hardware
 
 ## Verplichte componenten
 

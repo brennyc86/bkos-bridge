@@ -1,11 +1,11 @@
-# BKOS-Bridge — Installatiehandleiding
+# BKOS-WiFi-Brug — Installatiehandleiding
 
 ## Stap 1 — Raspberry Pi OS Lite flashen
 
 1. Download de **Raspberry Pi Imager**: https://www.raspberrypi.com/software/
 2. Kies: **Raspberry Pi OS Lite (64-bit)** — geen desktop nodig
 3. Klik op het tandwiel (⚙️) voor geavanceerde opties:
-   - **Hostname**: `bkos-bridge`
+   - **Hostname**: `bkos-wifi-brug`
    - **SSH inschakelen**: ✓ (wachtwoord of sleutel)
    - **WiFi instellen**: jouw thuisnetwerk (tijdelijk, voor de installatie)
    - **Locale**: NL, tijdzone Europe/Amsterdam
@@ -21,11 +21,11 @@
 4. De Pi start op en verbindt met jouw thuisnetwerk
 5. Zoek het IP-adres op via je router of gebruik:
    ```
-   ping bkos-bridge.local
+   ping bkos-wifi-brug.local
    ```
 6. SSH in:
    ```
-   ssh pi@bkos-bridge.local
+   ssh pi@bkos-wifi-brug.local
    ```
 
 ---
@@ -35,8 +35,8 @@
 ```bash
 sudo apt-get update
 sudo apt-get install -y git
-git clone https://github.com/brennyc86/bkos-bridge.git
-cd bkos-bridge
+git clone https://github.com/brennyc86/bkos-wifi-brug.git
+cd bkos-wifi-brug
 chmod +x install.sh
 sudo bash install.sh
 ```
@@ -71,7 +71,7 @@ sudo reboot
 Na de herstart:
 - **wlan0** verbindt automatisch met het ingestelde standaard netwerk (of wacht op een opdracht van BKOS)
 - **wlan1** zendt het eigen AP-netwerk uit op IP `192.168.4.1`
-- De BKOS-Bridge service start automatisch en stuurt elke 10 seconden een hartslag naar de ESP32
+- De BKOS-WiFi-Brug service start automatisch en stuurt elke 10 seconden een hartslag naar de ESP32
 
 ---
 
@@ -81,10 +81,10 @@ SSH terug in na herstart:
 
 ```bash
 # Service status
-sudo systemctl status bkos-bridge
+sudo systemctl status bkos-wifi-brug
 
 # Live log
-sudo journalctl -u bkos-bridge -f
+sudo journalctl -u bkos-wifi-brug -f
 
 # Controleer interfaces
 ip addr show
@@ -98,7 +98,7 @@ Verwachte output `ip addr show`:
 
 ## Netwerk toevoegen / wijzigen
 
-Netwerken worden opgeslagen in `/etc/bkos-bridge/networks.json`. Je kunt dit ook handmatig bewerken:
+Netwerken worden opgeslagen in `/etc/bkos-wifi-brug/networks.json`. Je kunt dit ook handmatig bewerken:
 
 ```json
 {
@@ -112,7 +112,7 @@ Netwerken worden opgeslagen in `/etc/bkos-bridge/networks.json`. Je kunt dit ook
 
 Na bewerken:
 ```bash
-sudo systemctl restart bkos-bridge
+sudo systemctl restart bkos-wifi-brug
 ```
 
 ---

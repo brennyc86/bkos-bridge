@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-BKOS-Bridge - WiFi bridge service voor BKOS boordcomputer
+BKOS-WiFi-Brug - WiFi bridge service voor BKOS boordcomputer
 Communiceert via UART met de ESP32, beheert WiFi-verbindingen.
 
 UART protocol: newline-delimited JSON, 9600 baud
@@ -23,7 +23,7 @@ from pathlib import Path
 # ── Configuratie ──────────────────────────────────────────────────────────────
 UART_DEV   = "/dev/serial0"
 UART_BAUD  = 9600
-CONFIG_DIR = "/etc/bkos-bridge"
+CONFIG_DIR = "/etc/bkos-wifi-brug"
 NETWORKS_FILE = f"{CONFIG_DIR}/networks.json"
 STA_IFACE  = "wlan0"   # Built-in WiFi  → client naar extern netwerk
 AP_IFACE   = "wlan1"   # USB WiFi dongle → access point voor apparaten
@@ -34,7 +34,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[logging.StreamHandler(sys.stdout)]
 )
-log = logging.getLogger("bkos-bridge")
+log = logging.getLogger("bkos-wifi-brug")
 
 
 def run(cmd, timeout=15):
@@ -331,7 +331,7 @@ class BKOSBridge:
     # ── Start ─────────────────────────────────────────────────────────────────
 
     def run(self):
-        log.info("BKOS-Bridge gestart")
+        log.info("BKOS-WiFi-Brug gestart")
         try:
             self.uart = serial.Serial(UART_DEV, UART_BAUD, timeout=0.1)
             log.info(f"UART: {UART_DEV} @ {UART_BAUD} baud")
@@ -349,7 +349,7 @@ class BKOSBridge:
 
         if self.uart:
             self.uart.close()
-        log.info("BKOS-Bridge gestopt")
+        log.info("BKOS-WiFi-Brug gestopt")
 
 
 if __name__ == "__main__":

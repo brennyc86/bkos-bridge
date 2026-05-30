@@ -1,4 +1,4 @@
-# BKOS-Bridge
+# BKOS-WiFi-Brug
 
 WiFi-bridge module voor de **BKOS-NUI boordcomputer**.
 
@@ -38,8 +38,8 @@ Aangestuurd door de BKOS ESP32-S3 boordcomputer via UART.
 | `install.sh` | Geautomatiseerd installatiescript |
 | `config/hostapd.conf` | Access point configuratie |
 | `config/dnsmasq.conf` | DHCP/DNS configuratie |
-| `service/bkos_bridge.py` | Hoofdservice (Python 3) |
-| `service/bkos-bridge.service` | Systemd service definitie |
+| `service/bkos_wifi_brug.py` | Hoofdservice (Python 3) |
+| `service/bkos-wifi-brug.service` | Systemd service definitie |
 | `bkos_code/hw_bridge.h/.ino` | ESP32 UART communicatiemodule |
 | `bkos_code/screen_bridge.h/.ino` | ESP32 bedieningsscherm |
 
@@ -49,8 +49,8 @@ Aangestuurd door de BKOS ESP32-S3 boordcomputer via UART.
 
 ```bash
 # Op de Pi (na SSH):
-git clone https://github.com/brennyc86/bkos-bridge.git
-cd bkos-bridge
+git clone https://github.com/brennyc86/bkos-wifi-brug.git
+cd bkos-wifi-brug
 sudo bash install.sh
 sudo reboot
 ```

@@ -1,4 +1,4 @@
-// hw_bridge.ino — UART-communicatie met BKOS-Bridge Pi module
+// hw_bridge.ino — UART-communicatie met BKOS-WiFi-Brug Pi module
 // Onderdeel van BKOS-NUI; voeg toe aan de BKOS_NUI/ map
 
 #include "hw_bridge.h"

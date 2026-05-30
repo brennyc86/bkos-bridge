@@ -1,11 +1,11 @@
 #!/bin/bash
-# BKOS-Bridge installatiescript
+# BKOS-WiFi-Brug installatiescript
 # Uitvoeren als root op Raspberry Pi OS Lite (64-bit aanbevolen)
 # Vereist: Pi Zero 2 W + USB WiFi dongle (wlan1)
 
 set -e
-BKOS_DIR="/opt/bkos-bridge"
-CFG_DIR="/etc/bkos-bridge"
+BKOS_DIR="/opt/bkos-wifi-brug"
+CFG_DIR="/etc/bkos-wifi-brug"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # ── Kleurcodes ────────────────────────────────────────────────────────────────
@@ -20,7 +20,7 @@ fout()    { echo -e "${RED}[✗]${NC} $1"; exit 1; }
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
-echo "║       BKOS-Bridge Installatie            ║"
+echo "║       BKOS-WiFi-Brug Installatie            ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 
@@ -73,7 +73,7 @@ DHCPCD="/etc/dhcpcd.conf"
 if ! grep -q "interface wlan1" "$DHCPCD"; then
     cat >> "$DHCPCD" << 'EOF'
 
-# BKOS-Bridge: statisch IP voor AP-interface
+# BKOS-WiFi-Brug: statisch IP voor AP-interface
 interface wlan1
     static ip_address=192.168.4.1/24
     nohook wpa_supplicant
@@ -94,9 +94,9 @@ systemctl unmask hostapd
 
 # ── dnsmasq configureren ──────────────────────────────────────────────────────
 info "dnsmasq configureren..."
-cp "$REPO_DIR/config/dnsmasq.conf" /etc/dnsmasq.d/bkos-bridge.conf
+cp "$REPO_DIR/config/dnsmasq.conf" /etc/dnsmasq.d/bkos-wifi-brug.conf
 # Schakel default dnsmasq config uit zodat hij niet op wlan0 luistert
-echo "except-interface=wlan0" >> /etc/dnsmasq.d/bkos-bridge.conf || true
+echo "except-interface=wlan0" >> /etc/dnsmasq.d/bkos-wifi-brug.conf || true
 
 # ── IP-forwarding en NAT ──────────────────────────────────────────────────────
 info "IP-forwarding en NAT instellen..."
@@ -112,11 +112,11 @@ iptables -A FORWARD -i wlan1 -o wlan0 -j ACCEPT
 iptables-save > /etc/iptables/rules.v4
 
 # ── Service installeren ───────────────────────────────────────────────────────
-info "BKOS-Bridge service installeren..."
+info "BKOS-WiFi-Brug service installeren..."
 mkdir -p "$BKOS_DIR"
-cp "$REPO_DIR/service/bkos_bridge.py" "$BKOS_DIR/"
-chmod +x "$BKOS_DIR/bkos_bridge.py"
-cp "$REPO_DIR/service/bkos-bridge.service" /etc/systemd/system/
+cp "$REPO_DIR/service/bkos_wifi_brug.py" "$BKOS_DIR/"
+chmod +x "$BKOS_DIR/bkos_wifi_brug.py"
+cp "$REPO_DIR/service/bkos-wifi-brug.service" /etc/systemd/system/
 
 # ── Netwerken config aanmaken ─────────────────────────────────────────────────
 mkdir -p "$CFG_DIR"
@@ -137,7 +137,7 @@ fi
 # ── Services inschakelen ──────────────────────────────────────────────────────
 info "Services inschakelen..."
 systemctl daemon-reload
-systemctl enable hostapd dnsmasq bkos-bridge
+systemctl enable hostapd dnsmasq bkos-wifi-brug
 
 # ── Klaar ─────────────────────────────────────────────────────────────────────
 echo ""

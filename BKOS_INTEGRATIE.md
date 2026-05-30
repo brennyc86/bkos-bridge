@@ -1,4 +1,4 @@
-# BKOS-Bridge — Integratie in BKOS-NUI
+# BKOS-WiFi-Brug — Integratie in BKOS-NUI
 
 Dit document beschrijft hoe de vier bestanden uit `bkos_code/` worden geïntegreerd
 in de bestaande BKOS-NUI firmware.
@@ -170,7 +170,7 @@ Het huidige `screen_bridge.ino` biedt nog geen wachtwoordinvoer bij het verbinde
 
 Dit volgt hetzelfde patroon als de NAAM-invoer in `screen_io.ino` (sessie 3, taak 22).
 
-Voor netwerken die al in `/etc/bkos-bridge/networks.json` staan (eerder ingevoerd), hoeft geen wachtwoord opnieuw ingevoerd te worden — de Pi gebruikt het opgeslagen wachtwoord.
+Voor netwerken die al in `/etc/bkos-wifi-brug/networks.json` staan (eerder ingevoerd), hoeft geen wachtwoord opnieuw ingevoerd te worden — de Pi gebruikt het opgeslagen wachtwoord.
 
 ---
 
@@ -193,7 +193,7 @@ Bij uitschakelen:
 Voeg na integratie toe aan het taakoverzicht in `CLAUDE.md`:
 
 ```
-| 24 | Sessie 4 | BKOS-Bridge: WiFi-bridge module via Pi Zero 2 W + UART | ✅ Afgerond |
+| 24 | Sessie 4 | BKOS-WiFi-Brug: WiFi-bridge module via Pi Zero 2 W + UART | ✅ Afgerond |
 ```
 
 En verhoog het versienummer in `ota.h` en `versie.txt` voor de volgende push.

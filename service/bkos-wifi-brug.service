@@ -5,12 +5,12 @@ Wants=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /opt/bkos-bridge/bkos_bridge.py
+ExecStart=/usr/bin/python3 /opt/bkos-wifi-brug/bkos_wifi_brug.py
 Restart=on-failure
 RestartSec=10
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=bkos-bridge
+SyslogIdentifier=bkos-wifi-brug
 User=root
 
 [Install]
