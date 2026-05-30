@@ -1,0 +1,17 @@
+[Unit]
+Description=BKOS WiFi Bridge Service
+After=network.target hostapd.service dnsmasq.service
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/bkos-bridge/bkos_bridge.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bkos-bridge
+User=root
+
+[Install]
+WantedBy=multi-user.target
